@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import GymApp
+@testable import Sporty
 
 final class GymAppTests: XCTestCase {
 
