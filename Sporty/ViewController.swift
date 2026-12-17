@@ -59,8 +59,8 @@ class ViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             todayCard.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
-            todayCard.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            todayCard.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            todayCard.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            todayCard.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
             
             dayDateLabel.topAnchor.constraint(equalTo: todayCard.topAnchor, constant: 20),
             dayDateLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
