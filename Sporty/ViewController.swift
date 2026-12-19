@@ -2,13 +2,32 @@ import UIKit
 
 class ViewController: UIViewController {
     let todayCard = UIView()
-    
     let dayDateLabel = UILabel()
     let exerciseNameLabel = UILabel()
     let countAndTimeLabel = UILabel()
-    
     let startExerciseButton = UIButton()
     let listExerciseButton = UIButton()
+    
+    
+    let myWorkoutsCard = UIView()
+    let myWorkoutsLabel = UILabel()
+    let workoutsStack = UIStackView()
+    
+    
+    let workouts = [
+        Workout(
+            name: "Грудь и трицепс", day: "Чт",
+            details: "6 упр. · ~45 мин", color: .systemBlue),
+        Workout(
+            name: "Плечи и пресс", day: "Сб",
+            details: "5 упр. · ~40 мин", color: .systemOrange),
+        Workout(
+            name: "Ноги", day: "Пн",
+            details: "5 упр. · ~50 мин", color: .systemGreen),
+        Workout(
+            name: "Спина и бицепс", day: "Вт",
+            details: "5 упр. · ~50 мин", color: .systemPurple)
+    ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,16 +65,34 @@ class ViewController: UIViewController {
         todayCard.backgroundColor = .secondarySystemGroupedBackground
         todayCard.layer.cornerRadius = 20
         
-        view.addSubview(todayCard)
         todayCard.addSubview(dayDateLabel)
         todayCard.addSubview(exerciseNameLabel)
         todayCard.addSubview(countAndTimeLabel)
         todayCard.addSubview(startExerciseButton)
         todayCard.addSubview(listExerciseButton)
         
-        for item in [todayCard, dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton] {
+        for item in [todayCard, dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton, myWorkoutsCard, myWorkoutsLabel, workoutsStack] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
+        
+        myWorkoutsCard.backgroundColor = .secondarySystemGroupedBackground
+        myWorkoutsCard.layer.cornerRadius = 20
+        myWorkoutsCard.clipsToBounds = true
+        
+        myWorkoutsCard.addSubview(workoutsStack)
+        myWorkoutsCard.addSubview(myWorkoutsLabel)
+        
+        myWorkoutsLabel.text = "Мои тренировки"
+        myWorkoutsLabel.font = .systemFont(ofSize: 17, weight: .semibold)
+        
+        workoutsStack.axis = .horizontal
+        workoutsStack.spacing = 10
+        for workout in workouts {
+            workoutsStack.addArrangedSubview(makeWorkoutCard(workout))
+        }
+        
+        view.addSubview(todayCard)
+        view.addSubview(myWorkoutsCard)
         
         NSLayoutConstraint.activate([
             todayCard.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
@@ -81,8 +118,19 @@ class ViewController: UIViewController {
             listExerciseButton.heightAnchor.constraint(equalToConstant: 50),
             listExerciseButton.widthAnchor.constraint(equalToConstant: 50),
             
+            todayCard.bottomAnchor.constraint(equalTo: startExerciseButton.bottomAnchor, constant: 20),
             
-            todayCard.bottomAnchor.constraint(equalTo: startExerciseButton.bottomAnchor, constant: 20)
+            myWorkoutsCard.topAnchor.constraint(equalTo: todayCard.bottomAnchor, constant: 16),
+            myWorkoutsCard.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            myWorkoutsCard.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
+            
+            myWorkoutsLabel.topAnchor.constraint(equalTo: myWorkoutsCard.topAnchor, constant: 16),
+            myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
+            
+            workoutsStack.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
+            workoutsStack.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
+            
+            myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsStack.bottomAnchor, constant: 16),
         ])
         
         startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
@@ -99,6 +147,37 @@ class ViewController: UIViewController {
     
     @objc func listTapped() {
         print("Состав: Грудь и трицепс")
+    }
+    
+    func makeWorkoutCard(_ workout: Workout) -> UIView {
+        let card = UIView()
+        card.backgroundColor = workout.color.withAlphaComponent(0.15)
+        card.layer.cornerRadius = 20
+        
+        let weekDay = UILabel()
+        weekDay.text = workout.day
+        
+        let name = UILabel()
+        name.text = workout.name
+        
+        let details = UILabel()
+        details.text = workout.details
+        
+        let column = UIStackView()
+        column.axis = .vertical
+        column.spacing = 10
+        
+        column.addArrangedSubview(weekDay)
+        column.addArrangedSubview(name)
+        column.addArrangedSubview(details)
+        
+        card.addSubview(column)
+        
+        NSLayoutConstraint.activate([
+            card.widthAnchor.constraint(equalToConstant: 140),
+            card.heightAnchor.constraint(equalToConstant: 150)
+        ])
+        return card
     }
     
 }
