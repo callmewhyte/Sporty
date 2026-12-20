@@ -12,6 +12,7 @@ class ViewController: UIViewController {
     let myWorkoutsCard = UIView()
     let myWorkoutsLabel = UILabel()
     let workoutsStack = UIStackView()
+    let workoutsScroll = UIScrollView()
     
     
     let workouts = [
@@ -71,7 +72,7 @@ class ViewController: UIViewController {
         todayCard.addSubview(startExerciseButton)
         todayCard.addSubview(listExerciseButton)
         
-        for item in [todayCard, dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton, myWorkoutsCard, myWorkoutsLabel, workoutsStack] {
+        for item in [todayCard, dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton, myWorkoutsCard, myWorkoutsLabel, workoutsStack, workoutsScroll] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
@@ -79,11 +80,13 @@ class ViewController: UIViewController {
         myWorkoutsCard.layer.cornerRadius = 20
         myWorkoutsCard.clipsToBounds = true
         
-        myWorkoutsCard.addSubview(workoutsStack)
         myWorkoutsCard.addSubview(myWorkoutsLabel)
+        myWorkoutsCard.addSubview(workoutsScroll)
         
         myWorkoutsLabel.text = "Мои тренировки"
         myWorkoutsLabel.font = .systemFont(ofSize: 17, weight: .semibold)
+        
+        workoutsScroll.backgroundColor = .systemYellow
         
         workoutsStack.axis = .horizontal
         workoutsStack.spacing = 10
@@ -127,10 +130,12 @@ class ViewController: UIViewController {
             myWorkoutsLabel.topAnchor.constraint(equalTo: myWorkoutsCard.topAnchor, constant: 16),
             myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
             
-            workoutsStack.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
-            workoutsStack.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
+            workoutsScroll.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
+            workoutsScroll.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor),
+            workoutsScroll.trailingAnchor.constraint(equalTo: myWorkoutsCard.trailingAnchor),
+            workoutsScroll.heightAnchor.constraint(equalToConstant: 150),
             
-            myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsStack.bottomAnchor, constant: 16),
+            myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsScroll.bottomAnchor, constant: 16),
         ])
         
         startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
