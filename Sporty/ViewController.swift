@@ -1,19 +1,21 @@
 import UIKit
 
 class ViewController: UIViewController {
+    let screenScroll = UIScrollView()
+    
+    let cards = UIStackView()
     let todayCard = UIView()
+    let myWorkoutsCard = UIView()
+    
     let dayDateLabel = UILabel()
     let exerciseNameLabel = UILabel()
     let countAndTimeLabel = UILabel()
     let startExerciseButton = UIButton()
     let listExerciseButton = UIButton()
     
-    
-    let myWorkoutsCard = UIView()
     let myWorkoutsLabel = UILabel()
     let workoutsStack = UIStackView()
     let workoutsScroll = UIScrollView()
-    
     
     let workouts = [
         Workout(
@@ -42,6 +44,51 @@ class ViewController: UIViewController {
             target: self,
             action: #selector(profileTapped))
         
+        view.addSubview(screenScroll)
+        screenScroll.addSubview(cards)
+        
+        cards.axis = .vertical
+        cards.spacing = 16
+        cards.addArrangedSubview(todayCard)
+        cards.addArrangedSubview(myWorkoutsCard)
+        
+        setupTodayCard()
+        setupWorkoutsCard()
+        
+        let safe = view.safeAreaLayoutGuide
+        
+        for item in [screenScroll, cards] {
+            item.translatesAutoresizingMaskIntoConstraints = false
+        }
+        
+        NSLayoutConstraint.activate([
+            screenScroll.topAnchor.constraint(equalTo: view.topAnchor),
+            screenScroll.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            screenScroll.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+            screenScroll.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+            
+            cards.topAnchor.constraint(equalTo: safe.topAnchor, constant: 16),
+            cards.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 20),
+            cards.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -20),
+        ])
+        
+        startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
+        listExerciseButton.addTarget(self, action: #selector(listTapped), for: .touchUpInside)
+    }
+    
+    @objc func startTapped() {
+        print("Старт: Грудь и трицепс")
+    }
+    
+    @objc func profileTapped() {
+        print("Профиль")
+    }
+    
+    @objc func listTapped() {
+        print("Состав: Грудь и трицепс")
+    }
+    
+    func setupTodayCard() {
         dayDateLabel.text = "Сегодня · четверг"
         dayDateLabel.font = .systemFont(ofSize: 13)
         dayDateLabel.textColor = .secondaryLabel
@@ -72,10 +119,35 @@ class ViewController: UIViewController {
         todayCard.addSubview(startExerciseButton)
         todayCard.addSubview(listExerciseButton)
         
-        for item in [todayCard, dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton, myWorkoutsCard, myWorkoutsLabel, workoutsStack, workoutsScroll] {
+        for item in [dayDateLabel, exerciseNameLabel, countAndTimeLabel, startExerciseButton, listExerciseButton, todayCard] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
+        NSLayoutConstraint.activate([
+            dayDateLabel.topAnchor.constraint(equalTo: todayCard.topAnchor, constant: 20),
+            dayDateLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
+
+            exerciseNameLabel.topAnchor.constraint(equalTo: dayDateLabel.bottomAnchor, constant: 4),
+            exerciseNameLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
+
+            countAndTimeLabel.topAnchor.constraint(equalTo: exerciseNameLabel.bottomAnchor, constant: 4),
+            countAndTimeLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
+
+            startExerciseButton.topAnchor.constraint(equalTo: countAndTimeLabel.bottomAnchor, constant: 16),
+            startExerciseButton.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
+            startExerciseButton.heightAnchor.constraint(equalToConstant: 50),
+
+            listExerciseButton.topAnchor.constraint(equalTo: countAndTimeLabel.bottomAnchor, constant: 16),
+            listExerciseButton.leadingAnchor.constraint(equalTo: startExerciseButton.trailingAnchor, constant: 8),
+            listExerciseButton.trailingAnchor.constraint(equalTo: todayCard.trailingAnchor, constant: -20),
+            listExerciseButton.heightAnchor.constraint(equalToConstant: 50),
+            listExerciseButton.widthAnchor.constraint(equalToConstant: 50),
+            
+            todayCard.bottomAnchor.constraint(equalTo: startExerciseButton.bottomAnchor, constant: 16)
+        ])
+    }
+    
+    func setupWorkoutsCard() {
         myWorkoutsCard.backgroundColor = .secondarySystemGroupedBackground
         myWorkoutsCard.layer.cornerRadius = 20
         myWorkoutsCard.clipsToBounds = true
@@ -91,77 +163,34 @@ class ViewController: UIViewController {
         
         workoutsStack.axis = .horizontal
         workoutsStack.spacing = 10
+        
         for workout in workouts {
-            workoutsStack.addArrangedSubview(makeWorkoutCard(workout))
+            workoutsStack.addArrangedSubview(makeWorkoutTile(workout))
         }
         
-        view.addSubview(todayCard)
-        view.addSubview(myWorkoutsCard)
+        for item in [myWorkoutsCard, myWorkoutsLabel, workoutsScroll, workoutsStack] {
+            item.translatesAutoresizingMaskIntoConstraints = false
+        }
         
         NSLayoutConstraint.activate([
-            todayCard.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
-            todayCard.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
-            todayCard.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
-            
-            dayDateLabel.topAnchor.constraint(equalTo: todayCard.topAnchor, constant: 20),
-            dayDateLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
-            
-            exerciseNameLabel.topAnchor.constraint(equalTo: dayDateLabel.bottomAnchor, constant: 4),
-            exerciseNameLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
-            
-            countAndTimeLabel.topAnchor.constraint(equalTo: exerciseNameLabel.bottomAnchor, constant: 4),
-            countAndTimeLabel.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
-            
-            startExerciseButton.topAnchor.constraint(equalTo: countAndTimeLabel.bottomAnchor, constant: 16),
-            startExerciseButton.leadingAnchor.constraint(equalTo: todayCard.leadingAnchor, constant: 20),
-            startExerciseButton.heightAnchor.constraint(equalToConstant: 50),
-            
-            listExerciseButton.topAnchor.constraint(equalTo: countAndTimeLabel.bottomAnchor, constant: 16),
-            listExerciseButton.leadingAnchor.constraint(equalTo: startExerciseButton.trailingAnchor, constant: 8),
-            listExerciseButton.trailingAnchor.constraint(equalTo: todayCard.trailingAnchor, constant: -20),
-            listExerciseButton.heightAnchor.constraint(equalToConstant: 50),
-            listExerciseButton.widthAnchor.constraint(equalToConstant: 50),
-            
-            todayCard.bottomAnchor.constraint(equalTo: startExerciseButton.bottomAnchor, constant: 20),
-            
-            myWorkoutsCard.topAnchor.constraint(equalTo: todayCard.bottomAnchor, constant: 16),
-            myWorkoutsCard.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
-            myWorkoutsCard.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
-            
             myWorkoutsLabel.topAnchor.constraint(equalTo: myWorkoutsCard.topAnchor, constant: 16),
             myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
-            
+
             workoutsScroll.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
             workoutsScroll.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor),
             workoutsScroll.trailingAnchor.constraint(equalTo: myWorkoutsCard.trailingAnchor),
             workoutsScroll.heightAnchor.constraint(equalTo: workoutsStack.heightAnchor),
-            
+
             workoutsStack.topAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.topAnchor),
             workoutsStack.leadingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.leadingAnchor, constant: 16),
             workoutsStack.trailingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.trailingAnchor, constant: -16),
             workoutsStack.bottomAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.bottomAnchor),
-            
-            
+
             myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsScroll.bottomAnchor, constant: 16),
         ])
-        
-        startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
-        listExerciseButton.addTarget(self, action: #selector(listTapped), for: .touchUpInside)
     }
     
-    @objc func startTapped() {
-        print("Старт: Грудь и трицепс")
-    }
-    
-    @objc func profileTapped() {
-        print("Профиль")
-    }
-    
-    @objc func listTapped() {
-        print("Состав: Грудь и трицепс")
-    }
-    
-    func makeWorkoutCard(_ workout: Workout) -> UIView {
+    func makeWorkoutTile(_ workout: Workout) -> UIView {
         let card = UIView()
         card.backgroundColor = workout.color.withAlphaComponent(0.15)
         card.layer.cornerRadius = 20
@@ -206,6 +235,5 @@ class ViewController: UIViewController {
         ])
         return card
     }
-    
 }
 
