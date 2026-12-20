@@ -86,7 +86,8 @@ class ViewController: UIViewController {
         myWorkoutsLabel.text = "Мои тренировки"
         myWorkoutsLabel.font = .systemFont(ofSize: 17, weight: .semibold)
         
-        workoutsScroll.backgroundColor = .systemYellow
+        workoutsScroll.addSubview(workoutsStack)
+        workoutsScroll.showsHorizontalScrollIndicator = false
         
         workoutsStack.axis = .horizontal
         workoutsStack.spacing = 10
@@ -134,6 +135,12 @@ class ViewController: UIViewController {
             workoutsScroll.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor),
             workoutsScroll.trailingAnchor.constraint(equalTo: myWorkoutsCard.trailingAnchor),
             workoutsScroll.heightAnchor.constraint(equalToConstant: 150),
+            
+            workoutsStack.topAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.topAnchor),
+            workoutsStack.leadingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.leadingAnchor, constant: 16),
+            workoutsStack.trailingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.trailingAnchor, constant: -16),
+            workoutsStack.bottomAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.bottomAnchor),
+            
             
             myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsScroll.bottomAnchor, constant: 16),
         ])
