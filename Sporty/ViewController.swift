@@ -194,7 +194,7 @@ class ViewController: UIViewController {
 
             workoutsStack.topAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.topAnchor),
             workoutsStack.leadingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.leadingAnchor, constant: 20),
-            workoutsStack.trailingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.trailingAnchor, constant: -16),
+            workoutsStack.trailingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.trailingAnchor, constant: -20),
             workoutsStack.bottomAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.bottomAnchor),
 
             myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsScroll.bottomAnchor, constant: 16),
