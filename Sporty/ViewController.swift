@@ -156,26 +156,41 @@ class ViewController: UIViewController {
         
         let weekDay = UILabel()
         weekDay.text = workout.day
+        weekDay.font = .systemFont(ofSize: 12, weight: .bold)
+        weekDay.textColor = workout.color
+        weekDay.translatesAutoresizingMaskIntoConstraints = false
         
         let name = UILabel()
         name.text = workout.name
+        name.font = .systemFont(ofSize: 17, weight: .bold)
+        name.numberOfLines = 0
         
         let details = UILabel()
         details.text = workout.details
+        details.font = .systemFont(ofSize: 12)
+        details.textColor = .secondaryLabel
         
         let column = UIStackView()
         column.axis = .vertical
-        column.spacing = 10
+        column.spacing = 4
         
-        column.addArrangedSubview(weekDay)
         column.addArrangedSubview(name)
         column.addArrangedSubview(details)
+        column.translatesAutoresizingMaskIntoConstraints = false
         
         card.addSubview(column)
+        card.addSubview(weekDay)
         
         NSLayoutConstraint.activate([
             card.widthAnchor.constraint(equalToConstant: 140),
-            card.heightAnchor.constraint(equalToConstant: 150)
+            card.heightAnchor.constraint(equalToConstant: 150),
+            
+            weekDay.topAnchor.constraint(equalTo: card.topAnchor, constant: 14),
+            weekDay.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 14),
+            
+            column.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -14),
+            column.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 14),
+            column.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -14),
         ])
         return card
     }
