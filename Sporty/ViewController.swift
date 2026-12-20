@@ -46,6 +46,7 @@ class ViewController: UIViewController {
         
         view.addSubview(screenScroll)
         screenScroll.addSubview(cards)
+        screenScroll.alwaysBounceVertical = true
         
         cards.axis = .vertical
         cards.spacing = 16
@@ -54,12 +55,14 @@ class ViewController: UIViewController {
         
         setupTodayCard()
         setupWorkoutsCard()
-        
-        let safe = view.safeAreaLayoutGuide
-        
+                
         for item in [screenScroll, cards] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
+        
+        let safe = view.safeAreaLayoutGuide
+        let content = screenScroll.contentLayoutGuide
+        let frame = screenScroll.frameLayoutGuide
         
         NSLayoutConstraint.activate([
             screenScroll.topAnchor.constraint(equalTo: view.topAnchor),
@@ -67,13 +70,12 @@ class ViewController: UIViewController {
             screenScroll.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
             screenScroll.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
             
-            cards.topAnchor.constraint(equalTo: safe.topAnchor, constant: 16),
-            cards.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 20),
-            cards.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -20),
+            cards.topAnchor.constraint(equalTo: content.topAnchor, constant: 16),
+            cards.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
+            cards.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
+            cards.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -16),
+            cards.widthAnchor.constraint(equalTo: frame.widthAnchor, constant: -40)
         ])
-        
-        startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
-        listExerciseButton.addTarget(self, action: #selector(listTapped), for: .touchUpInside)
     }
     
     @objc func startTapped() {
@@ -145,6 +147,9 @@ class ViewController: UIViewController {
             
             todayCard.bottomAnchor.constraint(equalTo: startExerciseButton.bottomAnchor, constant: 16)
         ])
+        
+        startExerciseButton.addTarget(self, action: #selector(startTapped), for: .touchUpInside)
+        listExerciseButton.addTarget(self, action: #selector(listTapped), for: .touchUpInside)
     }
     
     func setupWorkoutsCard() {
