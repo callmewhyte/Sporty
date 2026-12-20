@@ -6,6 +6,7 @@ class ViewController: UIViewController {
     let cards = UIStackView()
     let todayCard = UIView()
     let myWorkoutsCard = UIView()
+    let recentCard = UIView()
     
     let dayDateLabel = UILabel()
     let exerciseNameLabel = UILabel()
@@ -16,6 +17,9 @@ class ViewController: UIViewController {
     let myWorkoutsLabel = UILabel()
     let workoutsStack = UIStackView()
     let workoutsScroll = UIScrollView()
+    
+    let recentLabel = UILabel()
+    let recentWorkouts = UILabel()
     
     let workouts = [
         Workout(
@@ -52,9 +56,11 @@ class ViewController: UIViewController {
         cards.spacing = 16
         cards.addArrangedSubview(todayCard)
         cards.addArrangedSubview(myWorkoutsCard)
+        cards.addArrangedSubview(recentCard)
         
         setupTodayCard()
         setupWorkoutsCard()
+        setupRecentCard()
                 
         for item in [screenScroll, cards] {
             item.translatesAutoresizingMaskIntoConstraints = false
@@ -192,6 +198,34 @@ class ViewController: UIViewController {
             workoutsStack.bottomAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.bottomAnchor),
 
             myWorkoutsCard.bottomAnchor.constraint(equalTo: workoutsScroll.bottomAnchor, constant: 16),
+        ])
+    }
+    
+    func setupRecentCard() {
+        recentLabel.text = "Недавно"
+        recentLabel.font = .systemFont(ofSize: 17, weight: .semibold)
+        
+        recentWorkouts.text = "Здесь появятся прошлые тренировки"
+        recentWorkouts.font = .systemFont(ofSize: 15)
+        recentWorkouts.textColor = .systemGray
+        
+        recentCard.backgroundColor = .secondarySystemGroupedBackground
+        recentCard.layer.cornerRadius = 20
+        recentCard.addSubview(recentLabel)
+        recentCard.addSubview(recentWorkouts)
+        
+        for item in [recentCard, recentLabel, recentWorkouts] {
+            item.translatesAutoresizingMaskIntoConstraints = false
+        }
+        
+        NSLayoutConstraint.activate([
+            recentLabel.topAnchor.constraint(equalTo: recentCard.topAnchor, constant: 16),
+            recentLabel.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
+            
+            recentWorkouts.topAnchor.constraint(equalTo: recentLabel.bottomAnchor, constant: 8),
+            recentWorkouts.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
+            
+            recentCard.bottomAnchor.constraint(equalTo: recentWorkouts.bottomAnchor, constant: 16)
         ])
     }
     
