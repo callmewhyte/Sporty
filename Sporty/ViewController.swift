@@ -19,7 +19,7 @@ class ViewController: UIViewController {
     let workoutsScroll = UIScrollView()
     
     let recentLabel = UILabel()
-    let recentWorkouts = UILabel()
+    let recentEmptyLabel = UILabel()
     
     let workouts = [
         Workout(
@@ -185,7 +185,7 @@ class ViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             myWorkoutsLabel.topAnchor.constraint(equalTo: myWorkoutsCard.topAnchor, constant: 16),
-            myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 16),
+            myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 20),
 
             workoutsScroll.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
             workoutsScroll.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor),
@@ -193,7 +193,7 @@ class ViewController: UIViewController {
             workoutsScroll.heightAnchor.constraint(equalTo: workoutsStack.heightAnchor),
 
             workoutsStack.topAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.topAnchor),
-            workoutsStack.leadingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.leadingAnchor, constant: 16),
+            workoutsStack.leadingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.leadingAnchor, constant: 20),
             workoutsStack.trailingAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.trailingAnchor, constant: -16),
             workoutsStack.bottomAnchor.constraint(equalTo: workoutsScroll.contentLayoutGuide.bottomAnchor),
 
@@ -205,16 +205,16 @@ class ViewController: UIViewController {
         recentLabel.text = "Недавно"
         recentLabel.font = .systemFont(ofSize: 17, weight: .semibold)
         
-        recentWorkouts.text = "Здесь появятся прошлые тренировки"
-        recentWorkouts.font = .systemFont(ofSize: 15)
-        recentWorkouts.textColor = .systemGray
+        recentEmptyLabel.text = "Здесь появятся прошлые тренировки"
+        recentEmptyLabel.font = .systemFont(ofSize: 15)
+        recentEmptyLabel.textColor = .secondaryLabel
         
         recentCard.backgroundColor = .secondarySystemGroupedBackground
         recentCard.layer.cornerRadius = 20
         recentCard.addSubview(recentLabel)
-        recentCard.addSubview(recentWorkouts)
+        recentCard.addSubview(recentEmptyLabel)
         
-        for item in [recentCard, recentLabel, recentWorkouts] {
+        for item in [recentCard, recentLabel, recentEmptyLabel] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
@@ -222,10 +222,10 @@ class ViewController: UIViewController {
             recentLabel.topAnchor.constraint(equalTo: recentCard.topAnchor, constant: 16),
             recentLabel.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
             
-            recentWorkouts.topAnchor.constraint(equalTo: recentLabel.bottomAnchor, constant: 8),
-            recentWorkouts.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
+            recentEmptyLabel.topAnchor.constraint(equalTo: recentLabel.bottomAnchor, constant: 8),
+            recentEmptyLabel.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
             
-            recentCard.bottomAnchor.constraint(equalTo: recentWorkouts.bottomAnchor, constant: 16)
+            recentCard.bottomAnchor.constraint(equalTo: recentEmptyLabel.bottomAnchor, constant: 16)
         ])
     }
     
