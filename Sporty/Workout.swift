@@ -6,3 +6,9 @@ struct Workout {
     let details: String
     let color: UIColor
 }
+
+struct PastWorkout {
+    let name: String
+    let date: String
+    let minutes: Int
+}
