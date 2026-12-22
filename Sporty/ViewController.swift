@@ -20,6 +20,7 @@ class ViewController: UIViewController {
     
     let recentLabel = UILabel()
     let recentEmptyLabel = UILabel()
+    let recentWorkoutsStack = UIStackView()
     
     let workouts = [
         Workout(
@@ -211,10 +212,16 @@ class ViewController: UIViewController {
         
         recentCard.backgroundColor = .secondarySystemGroupedBackground
         recentCard.layer.cornerRadius = 20
-        recentCard.addSubview(recentLabel)
-        recentCard.addSubview(recentEmptyLabel)
         
-        for item in [recentCard, recentLabel, recentEmptyLabel] {
+        recentWorkoutsStack.axis = .vertical
+        recentWorkoutsStack.spacing = 16
+        recentWorkoutsStack.backgroundColor = .systemYellow
+        recentWorkoutsStack.addArrangedSubview(recentEmptyLabel)
+        
+        recentCard.addSubview(recentLabel)
+        recentCard.addSubview(recentWorkoutsStack)
+        
+        for item in [recentCard, recentLabel, recentWorkoutsStack] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
@@ -222,10 +229,11 @@ class ViewController: UIViewController {
             recentLabel.topAnchor.constraint(equalTo: recentCard.topAnchor, constant: 16),
             recentLabel.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
             
-            recentEmptyLabel.topAnchor.constraint(equalTo: recentLabel.bottomAnchor, constant: 8),
-            recentEmptyLabel.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
+            recentWorkoutsStack.topAnchor.constraint(equalTo: recentLabel.bottomAnchor, constant: 8),
+            recentWorkoutsStack.leadingAnchor.constraint(equalTo: recentCard.leadingAnchor, constant: 20),
+            recentWorkoutsStack.trailingAnchor.constraint(equalTo: recentCard.trailingAnchor, constant: -20),
             
-            recentCard.bottomAnchor.constraint(equalTo: recentEmptyLabel.bottomAnchor, constant: 16)
+            recentCard.bottomAnchor.constraint(equalTo: recentWorkoutsStack.bottomAnchor, constant: 16)
         ])
     }
     
