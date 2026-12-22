@@ -43,7 +43,9 @@ class ViewController: UIViewController {
         PastWorkout(name: "Ноги",
                     date: "пн, 14 дек", minutes: 61),
         PastWorkout(name: "Плечи и пресс",
-                    date: "сб, 12 дек", minutes: 38)
+                    date: "сб, 12 дек", minutes: 38),
+        PastWorkout(name: "Спина и бицепс",
+                    date: "вт, 17 дек", minutes: 50)
     ]
     
     override func viewDidLoad() {
@@ -218,22 +220,24 @@ class ViewController: UIViewController {
         recentEmptyLabel.text = "Здесь появятся прошлые тренировки"
         recentEmptyLabel.font = .systemFont(ofSize: 15)
         recentEmptyLabel.textColor = .secondaryLabel
+        recentEmptyLabel.isHidden = !pastWorkouts.isEmpty
         
         recentCard.backgroundColor = .secondarySystemGroupedBackground
         recentCard.layer.cornerRadius = 20
         
-        let row = PastWorkoutRowView(workout: pastWorkouts[0])
-        
         recentWorkoutsStack.axis = .vertical
-        recentWorkoutsStack.spacing = 16
-        recentWorkoutsStack.backgroundColor = .systemYellow
+        
         recentWorkoutsStack.addArrangedSubview(recentEmptyLabel)
-        recentWorkoutsStack.addArrangedSubview(row)
+        
+        for workout in pastWorkouts {
+            let row = PastWorkoutRowView(workout: workout)
+            recentWorkoutsStack.addArrangedSubview(row)
+        }
         
         recentCard.addSubview(recentLabel)
         recentCard.addSubview(recentWorkoutsStack)
         
-        for item in [recentCard, recentLabel, recentWorkoutsStack, row] {
+        for item in [recentCard, recentLabel, recentWorkoutsStack] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
