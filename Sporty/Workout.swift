@@ -5,6 +5,7 @@ struct Workout {
     let day: String
     let details: String
     let color: UIColor
+    let exercises: [String]
 }
 
 struct PastWorkout {

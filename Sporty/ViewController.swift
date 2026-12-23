@@ -17,6 +17,7 @@ class ViewController: UIViewController {
     let myWorkoutsLabel = UILabel()
     let workoutsStack = UIStackView()
     let workoutsScroll = UIScrollView()
+    let allWorkoutsButton = UIButton()
     
     let recentLabel = UILabel()
     let recentEmptyLabel = UILabel()
@@ -25,16 +26,39 @@ class ViewController: UIViewController {
     let workouts = [
         Workout(
             name: "Грудь и трицепс", day: "Чт",
-            details: "6 упр. · ~45 мин", color: .systemBlue),
+            details: "6 упр. · ~45 мин",
+            color: .systemBlue,
+            exercises: [
+                "Жим лёжа", "Жим гантелей под углом",
+                "Разводка гантелей", "Отжимания на брусьях",
+                "Разгибание рук на блоке", "Французский жим"
+            ]),
         Workout(
             name: "Плечи и пресс", day: "Сб",
-            details: "5 упр. · ~40 мин", color: .systemOrange),
+            details: "5 упр. · ~40 мин",
+            color: .systemOrange,
+            exercises: [
+                "Жим гантелей сидя", "Махи в стороны",
+                "Тяга к подбородку", "Скручивания", "Планка"
+            ]),
         Workout(
             name: "Ноги", day: "Пн",
-            details: "5 упр. · ~50 мин", color: .systemGreen),
+            details: "5 упр. · ~50 мин",
+            color: .systemGreen,
+            exercises: [
+                "Приседания", "Жим ногами",
+                "Румынская тяга", "Сгибание ног",
+                "Подъём на носки"
+            ]),
         Workout(
             name: "Спина и бицепс", day: "Вт",
-            details: "5 упр. · ~50 мин", color: .systemPurple)
+            details: "5 упр. · ~50 мин",
+            color: .systemPurple,
+            exercises: [
+                "Подтягивания", "Тяга штанги в наклоне",
+                "Тяга блока к поясу", "Молотки",
+                "Подъём штанги на бицепс"
+            ])
     ]
     
     let pastWorkouts: [PastWorkout] = [
@@ -55,7 +79,7 @@ class ViewController: UIViewController {
         title = "Тренировки"
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "C",
+            image: UIImage(systemName: "person"),
             style: .plain,
             target: self,
             action: #selector(profileTapped))
@@ -101,11 +125,18 @@ class ViewController: UIViewController {
     }
     
     @objc func profileTapped() {
-        print("Профиль")
+        let screen = ProfileViewController()
+        navigationController?.pushViewController(screen, animated: true)
     }
     
     @objc func listTapped() {
-        print("Состав: Грудь и трицепс")
+        let screen = WorkoutListViewController(workout: workouts[0])
+        navigationController?.pushViewController(screen, animated: true)
+    }
+    
+    @objc func allButtonTapped() {
+        let screen = MyWorkoutsViewController(workouts: workouts)
+        navigationController?.pushViewController(screen, animated: true)
     }
     
     func setupTodayCard() {
@@ -176,6 +207,7 @@ class ViewController: UIViewController {
         myWorkoutsCard.clipsToBounds = true
         
         myWorkoutsCard.addSubview(myWorkoutsLabel)
+        myWorkoutsCard.addSubview(allWorkoutsButton)
         myWorkoutsCard.addSubview(workoutsScroll)
         
         myWorkoutsLabel.text = "Мои тренировки"
@@ -184,6 +216,10 @@ class ViewController: UIViewController {
         workoutsScroll.addSubview(workoutsStack)
         workoutsScroll.showsHorizontalScrollIndicator = false
         
+        allWorkoutsButton.setTitle("Все", for: .normal)
+        allWorkoutsButton.setTitleColor(.systemIndigo, for: .normal)
+        allWorkoutsButton.addTarget(self, action: #selector(allButtonTapped), for: .touchUpInside)
+        
         workoutsStack.axis = .horizontal
         workoutsStack.spacing = 10
         
@@ -191,13 +227,16 @@ class ViewController: UIViewController {
             workoutsStack.addArrangedSubview(makeWorkoutTile(workout))
         }
         
-        for item in [myWorkoutsCard, myWorkoutsLabel, workoutsScroll, workoutsStack] {
+        for item in [myWorkoutsCard, myWorkoutsLabel, allWorkoutsButton, workoutsScroll, workoutsStack] {
             item.translatesAutoresizingMaskIntoConstraints = false
         }
         
         NSLayoutConstraint.activate([
             myWorkoutsLabel.topAnchor.constraint(equalTo: myWorkoutsCard.topAnchor, constant: 16),
             myWorkoutsLabel.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor, constant: 20),
+            
+            allWorkoutsButton.trailingAnchor.constraint(equalTo: myWorkoutsCard.trailingAnchor, constant: -20),
+            allWorkoutsButton.centerYAnchor.constraint(equalTo: myWorkoutsLabel.centerYAnchor),
 
             workoutsScroll.topAnchor.constraint(equalTo: myWorkoutsLabel.bottomAnchor, constant: 12),
             workoutsScroll.leadingAnchor.constraint(equalTo: myWorkoutsCard.leadingAnchor),
