@@ -121,7 +121,8 @@ class ViewController: UIViewController {
     }
     
     @objc func startTapped() {
-        print("Старт: Грудь и трицепс")
+        let screen = StartedWorkoutViewController(workout: workouts[0])
+        navigationController?.pushViewController(screen, animated: true)
     }
     
     @objc func profileTapped() {
@@ -339,3 +340,6 @@ class ViewController: UIViewController {
     }
 }
 
+#Preview {
+    UINavigationController(rootViewController: ViewController())
+}
